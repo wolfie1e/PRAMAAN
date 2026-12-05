@@ -1,0 +1,62 @@
+# RBI (NBFC - Responsible Business Conduct) Third Amendment Directions, 2026.
+# Issued 2026-08-06, comes into effect 2027-01-01 (para 3(2)). NOT in force on the retrieval date.
+pack_id: IN-RBI-NBFC-RECOVERY
+pack_version: "2027.01.01"
+kind: regulatory
+jurisdiction: IN
+regulated_entity_types: [NBFC]
+effective_from: 2027-01-01
+timezone: Asia/Kolkata
+source_reference:
+  title: "Reserve Bank of India (Non-Banking Financial Companies - Responsible Business Conduct) Third Amendment Directions, 2026"
+  url: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13672"
+  reference: "RBI/2026-27/230; DOR.MCS.REC.No.199/01-01-039/2026-27"
+  issued_on: 2026-08-06
+  retrieved_on: 2026-12-05
+  classification: VERIFIED_PUBLIC_SOURCE
+description: >
+  New Section J (paras 100A-100AB). Contact 08:00-19:00 with express-request exception (100Y(4)), dues only with
+  borrower/guarantor (100Y(1)), harsh practices (100Z), call recording with intimation (100P - new for NBFCs).
+rules:
+  - rule_id: RBI-NBFC-100Y4-CONTACT-HOURS
+    template: contact_window
+    invariant: INV-07
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "para 100Y(4)"
+    description: "Contact only between 08:00 and 19:00 hours unless the borrower expressly requested or authorised otherwise."
+    applies: {channels: ["*"], overdue_only: true}
+    params: {timezone: Asia/Kolkata, start: "08:00", end: "19:00", exceptions: [EXPRESS_BORROWER_REQUEST], callback_tolerance_minutes: 30}
+  - rule_id: RBI-NBFC-100Y4-AVOID-TIME-REQUESTS
+    template: contact_preferences
+    invariant: INV-09
+    severity: HIGH
+    enforcement: BLOCK
+    source_paragraph: "para 100Y(4)"
+    description: "Requests to avoid a particular time honoured in normal circumstances."
+    params: {honor_transcript_restrictions: true, soft_preference_enforcement: FLAG}
+  - rule_id: RBI-NBFC-100Y1-DUES-WITH-BORROWER-ONLY
+    template: third_party_confidentiality
+    invariant: INV-02
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "paras 100Y(1), 100O"
+    description: "Matters of dues discussed only with the borrower / guarantor."
+    params: {}
+  - rule_id: RBI-NBFC-100Z-HARSH-PRACTICES
+    template: harsh_practices
+    invariant: INV-27
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "para 100Z(1)-(8)"
+    description: "Minatory/abusive language, threatening calls, excessive calling/messaging, harassing relatives."
+    params: {categories: [THREAT, ABUSE, THIRD_PARTY_SHAMING, COERCION, HUMILIATION]}
+  - rule_id: RBI-NBFC-100P-RECORDING-INTIMATION
+    template: mandatory_disclosures
+    invariant: INV-29
+    severity: HIGH
+    enforcement: BLOCK
+    source_paragraph: "para 100P"
+    description: "Call content recorded; borrower informed that the conversation is recorded."
+    applies: {channels: [VOICE]}
+    params: {required_before_debt_discussion: [CALL_RECORDING_NOTICE]}

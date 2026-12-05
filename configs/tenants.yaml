@@ -1,0 +1,10 @@
+# Tenant -> lender -> policy-pack bindings. Borrower/session identifiers are scoped by (tenant, lender):
+# note tenant-beta deliberately reuses lender id "lender-a" and overlapping borrower ids to exercise isolation.
+tenants:
+  tenant-alpha:
+    lenders:
+      lender-a: {entity_type: NBFC, packs: [IN-RBI-NBFC-RECOVERY, LENDER-DEMO-A, APP-CORE]}
+      lender-b: {entity_type: COMMERCIAL_BANK, packs: [IN-RBI-CB-RECOVERY, LENDER-DEMO-B, APP-CORE]}
+  tenant-beta:
+    lenders:
+      lender-a: {entity_type: COMMERCIAL_BANK, packs: [IN-RBI-CB-RECOVERY, LENDER-DEMO-B, APP-CORE]}

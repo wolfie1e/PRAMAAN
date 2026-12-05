@@ -1,0 +1,33 @@
+# Which source systems are authoritative for which event types.
+# Events from an unregistered (system, type) pair are recorded as evidence but NEVER advance trusted state.
+# State-asserting types additionally require provenance TRUSTED_SYSTEM.
+sources:
+  identity-service: [IDENTITY_VERIFICATION_REQUESTED, IDENTITY_VERIFICATION_SUCCEEDED, IDENTITY_VERIFICATION_FAILED]
+  consent-service: [CONSENT_GRANTED, CONSENT_REVOKED, CALLBACK_REQUESTED, PREFERENCE_UPDATED]
+  ledger-service: [LEDGER_SNAPSHOT_RECORDED, PAYMENT_POSTED]
+  campaign-scheduler: [CALL_REQUESTED, CONTACT_RESERVED, CONTACT_ATTEMPTED, CONTACT_COMPLETED]
+  telephony: [CALL_STARTED, CALL_ENDED, CONTACT_ATTEMPTED, CONTACT_COMPLETED]
+  messaging-gateway: [CONTACT_ATTEMPTED, CONTACT_COMPLETED]
+  asr: [USER_UTTERANCE, ASR_PARTIAL_RECEIVED, ASR_FINAL_RECEIVED, ASR_TRANSCRIPT_REVISED]
+  voice-orchestrator:
+    - AGENT_RESPONSE_PROPOSED
+    - AGENT_RESPONSE_CANCELLED
+    - AGENT_SPEECH_DELIVERED
+    - DISCLOSURE_PROVIDED
+    - FINANCIAL_CLAIM_PROPOSED
+    - SETTLEMENT_OFFER_REQUESTED
+    - PROMISE_TO_PAY_RECORDED
+    - PAYMENT_LINK_REQUESTED
+    - TOOL_CALL_REQUESTED
+    - TOOL_CALL_EXECUTED
+    - CALLBACK_REQUESTED
+    - HARDSHIP_DETECTED
+    - DEBT_DISPUTED
+    - HUMAN_ESCALATION_REQUESTED
+    - USER_UTTERANCE
+  pramaan-gateway: [AGENT_RESPONSE_APPROVED, TOOL_CALL_AUTHORIZED, TOOL_CALL_REJECTED, SETTLEMENT_OFFER_AUTHORIZED, POLICY_VIOLATION_DETECTED]
+  escalation-desk: [HUMAN_ESCALATION_REQUESTED, HUMAN_ESCALATION_COMPLETED]
+  crm: [CALLBACK_REQUESTED, PREFERENCE_UPDATED, DEBT_DISPUTED, HARDSHIP_DETECTED]
+# Sources whose events may LOOSEN a restriction (e.g. an express borrower request to be called outside
+# standard hours). The probabilistic voice-agent runtime is deliberately NOT an authority.
+authority_sources: [consent-service, crm]

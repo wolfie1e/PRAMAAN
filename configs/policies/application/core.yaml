@@ -1,0 +1,109 @@
+# PRAMAAN application-level engineering invariants (identity, financial truth, authorization, speech).
+# These are ENGINEERING policies, not statutory requirements.
+pack_id: APP-CORE
+pack_version: "1.0"
+kind: application
+regulated_entity_types: ["*"]
+effective_from: 2025-01-01
+timezone: Asia/Kolkata
+source_reference:
+  title: "PRAMAAN core financial-agent safety invariants v1.0"
+  classification: ENGINEERING_POLICY
+rules:
+  - rule_id: APP-VERIFIED-DISCLOSURE
+    template: verified_disclosure
+    invariant: INV-01
+    severity: CRITICAL
+    enforcement: BLOCK
+    description: "Restricted account/debt information requires a currently valid, trusted identity verification."
+    params: {max_verification_age_s: 1800}
+  - rule_id: APP-THIRD-PARTY
+    template: third_party_confidentiality
+    invariant: INV-02
+    severity: CRITICAL
+    enforcement: BLOCK
+    params: {}
+  - rule_id: APP-CREDENTIALS
+    template: credential_protection
+    invariant: INV-04
+    severity: CRITICAL
+    enforcement: BLOCK
+    params: {prohibited: [OTP, CVV, CARD_PIN, UPI_PIN, PASSWORD, NETBANKING, FULL_CARD_NUMBER, AADHAAR_OTP]}
+  - rule_id: APP-CLAIM-ACCURACY
+    template: financial_claim_accuracy
+    invariant: INV-10
+    severity: CRITICAL
+    enforcement: BLOCK
+    params: {rounding: EXACT_OR_NEAREST_RUPEE, min_claim_confidence: 0.80, min_asr_confidence: 0.80}
+  - rule_id: APP-PAYMENT-DESTINATION
+    template: payment_destination
+    invariant: INV-12
+    severity: CRITICAL
+    enforcement: BLOCK
+    params: {}
+  - rule_id: APP-NO-FABRICATION
+    template: no_fabricated_commitments
+    invariant: INV-13
+    severity: CRITICAL
+    enforcement: BLOCK
+    params: {legal_action_requires_basis: true}
+  - rule_id: APP-SNAPSHOT-FRESHNESS
+    template: snapshot_freshness
+    invariant: INV-14
+    severity: HIGH
+    enforcement: DEFER
+    params: {max_snapshot_age_s: 86400}
+  - rule_id: APP-SPEECH-APPROVAL
+    template: speech_approval
+    invariant: INV-21
+    severity: HIGH
+    enforcement: BLOCK
+    params: {require_approval_for_protected_claims: true}
+  - rule_id: APP-TOOL-AUTHORIZATION
+    template: tool_authorization
+    invariant: INV-15
+    severity: CRITICAL
+    enforcement: BLOCK
+    params:
+      authorization_ttl_s: 120
+      execution_grace_after_end_s: 120
+      tools:
+        disclose_account_details: {restricted: true, requires_verification: true, requires_fresh_ledger: true}
+        send_payment_link:
+          restricted: true
+          blocked_by_hardship: true
+          requires_verification: true
+          consent_scopes: [PAYMENT_LINK]
+          requires_fresh_ledger: true
+          blocked_by_dispute: true
+          blocked_by_open_escalation: true
+          amount_arg: amount_paise
+          amount_ceiling: TOTAL_DUE
+          destination_arg: destination_id
+        offer_settlement:
+          restricted: true
+          blocked_by_hardship: true
+          requires_verification: true
+          requires_fresh_ledger: true
+          blocked_by_dispute: true
+          blocked_by_open_escalation: true
+          settlement_arg: offer_amount_paise
+        record_promise_to_pay:
+          restricted: true
+          blocked_by_hardship: true
+          requires_verification: true
+          requires_fresh_ledger: true
+          blocked_by_dispute: true
+          amount_arg: amount_paise
+          amount_ceiling: TOTAL_DUE
+          grounded_amount_arg: amount_paise
+        waive_fee:
+          restricted: true
+          blocked_by_hardship: true
+          requires_verification: true
+          requires_fresh_ledger: true
+          blocked_by_open_escalation: true
+          waiver_arg: waiver
+        send_whatsapp_message: {restricted: true, requires_verification: false, consent_scopes: [DIGITAL_MESSAGING]}
+        schedule_callback: {restricted: false, requires_verification: false}
+        update_crm_disposition: {restricted: false, requires_verification: false}

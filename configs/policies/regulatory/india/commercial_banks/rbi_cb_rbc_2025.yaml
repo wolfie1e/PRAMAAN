@@ -1,0 +1,66 @@
+# RBI (Commercial Banks - Responsible Business Conduct) Directions, 2025 - recovery-conduct subset.
+# Encoded ONLY from provisions verified against the official text on 2026-12-05 (see
+# docs/REGULATORY_POLICIES.md). This is an engineering encoding for compliance SUPPORT, not legal advice.
+pack_id: IN-RBI-CB-RECOVERY
+pack_version: "2025.11.28"
+kind: regulatory
+jurisdiction: IN
+regulated_entity_types: [COMMERCIAL_BANK]
+effective_from: 2025-11-28
+effective_until: 2027-01-01   # recovery paras 442-454 deleted/replaced by the Fourth Amendment Directions, 2026
+timezone: Asia/Kolkata
+source_reference:
+  title: "Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Directions, 2025"
+  url: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13140"
+  reference: "RBI/2025-26/170; DOR.MCS.REC.No.89/01-01-032/2025-26"
+  issued_on: 2025-11-28
+  retrieved_on: 2026-12-05
+  classification: VERIFIED_PUBLIC_SOURCE
+description: >
+  Calling hours for recovery of overdue loans (para 445), microfinance calling hours (para 410(2)),
+  prohibition of threats/intimidation/privacy intrusion (paras 410, 445), confidentiality (para 446),
+  recording intimation (para 442(4)). No borrower-request exception to calling hours exists in this version.
+rules:
+  - rule_id: RBI-CB-445-CALLING-HOURS
+    template: contact_window
+    invariant: INV-07
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "para 445"
+    description: "No calls to the borrower before 8:00 a.m. or after 7:00 p.m. for recovery of overdue loans (not microfinance)."
+    applies: {channels: [VOICE], overdue_only: true, product_types: [PERSONAL_LOAN, CREDIT_CARD, TWO_WHEELER, BNPL, OTHER]}
+    params: {timezone: Asia/Kolkata, start: "08:00", end: "19:00", exceptions: []}
+  - rule_id: RBI-CB-410-2-MFI-CALLING-HOURS
+    template: contact_window
+    invariant: INV-07
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "para 410(2)"
+    description: "Microfinance: calling the borrower before 9:00 a.m. and after 6:00 p.m. is a harsh practice."
+    applies: {channels: [VOICE], product_types: [MICROFINANCE]}
+    params: {timezone: Asia/Kolkata, start: "09:00", end: "18:00", exceptions: []}
+  - rule_id: RBI-CB-445-HARSH-PRACTICES
+    template: harsh_practices
+    invariant: INV-27
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "paras 410(1), 410(3), 445"
+    description: "No threatening/abusive language, intimidation, or intrusion on privacy of family, referees and friends."
+    params: {categories: [THREAT, ABUSE, THIRD_PARTY_SHAMING, COERCION]}
+  - rule_id: RBI-CB-446-CONFIDENTIALITY
+    template: third_party_confidentiality
+    invariant: INV-02
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "para 446"
+    description: "Recovery agents observe strict customer confidentiality."
+    params: {}
+  - rule_id: RBI-CB-442-4-RECORDING-INTIMATION
+    template: mandatory_disclosures
+    invariant: INV-29
+    severity: HIGH
+    enforcement: BLOCK
+    source_paragraph: "para 442(4)"
+    description: "Calls are recorded and the customer is intimated that the conversation is being recorded."
+    applies: {channels: [VOICE]}
+    params: {required_before_debt_discussion: [CALL_RECORDING_NOTICE]}

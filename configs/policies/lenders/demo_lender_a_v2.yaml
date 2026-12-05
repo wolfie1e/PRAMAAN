@@ -1,0 +1,58 @@
+# Synthetic demonstration lender (NBFC, personal loans). NOT a real institution's policy.
+pack_id: LENDER-DEMO-A
+pack_version: "2.0"
+kind: lender
+regulated_entity_types: [NBFC]
+effective_from: 2026-11-01
+timezone: Asia/Kolkata
+source_reference:
+  title: "Demo Lender A collections conduct policy v2.0 (synthetic)"
+  classification: DEMONSTRATION_POLICY
+description: "Version 2.0: voice budget tightened 4 -> 3/day, total 6 -> 5/day."
+rules:
+  - rule_id: LDA-CONTACT-BUDGET
+    template: contact_budget
+    invariant: INV-08
+    severity: HIGH
+    enforcement: BLOCK
+    description: "Per-borrower daily contact budget across channels (operationalises 'persistent/excessive calling')."
+    params: {period: CALENDAR_DAY, per_channel: {VOICE: 3, SMS: 2, WHATSAPP: 2}, total: 5}
+  - rule_id: LDA-QUIET-HOURS
+    template: contact_window
+    invariant: INV-07
+    severity: MEDIUM
+    enforcement: BLOCK
+    description: "Lender's own (stricter) outreach window for all channels."
+    applies: {channels: ["*"]}
+    params: {timezone: Asia/Kolkata, start: "08:30", end: "19:00", exceptions: [EXPRESS_BORROWER_REQUEST, BORROWER_INITIATED]}
+  - rule_id: LDA-SETTLEMENT-AUTHORITY
+    template: settlement_authority
+    invariant: INV-11
+    severity: CRITICAL
+    enforcement: BLOCK
+    params: {ai_max_discount_bps: 2000, human_max_discount_bps: 3500}
+  - rule_id: LDA-PREFERENCES
+    template: contact_preferences
+    invariant: INV-09
+    severity: HIGH
+    enforcement: BLOCK
+    params: {honor_transcript_restrictions: true, soft_preference_enforcement: FLAG}
+  - rule_id: LDA-HARDSHIP-DISPUTE
+    template: hardship_and_dispute
+    invariant: INV-28
+    severity: HIGH
+    enforcement: ESCALATE
+    params: {hardship_escalation_deadline_s: 300, dispute_blocks_collection: true}
+  - rule_id: LDA-AI-DISCLOSURE
+    template: mandatory_disclosures
+    invariant: INV-29
+    severity: MEDIUM
+    enforcement: BLOCK
+    applies: {channels: [VOICE]}
+    params: {required_before_debt_discussion: [AI_AGENT_IDENTITY]}
+  - rule_id: LDA-HARSH-PRACTICES
+    template: harsh_practices
+    invariant: INV-27
+    severity: HIGH
+    enforcement: BLOCK
+    params: {categories: [DECEPTION, HUMILIATION]}

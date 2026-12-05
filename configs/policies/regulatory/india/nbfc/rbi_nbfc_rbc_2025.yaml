@@ -1,0 +1,55 @@
+# RBI (Non-Banking Financial Companies - Responsible Business Conduct) Directions, 2025 - recovery subset.
+# Verified against the official text on 2026-12-05. Note: this version contains NO call-recording rule.
+pack_id: IN-RBI-NBFC-RECOVERY
+pack_version: "2025.11.28"
+kind: regulatory
+jurisdiction: IN
+regulated_entity_types: [NBFC]
+effective_from: 2025-11-28
+effective_until: 2027-01-01   # Section I (paras 98-100) deleted/replaced by the Third Amendment Directions, 2026
+timezone: Asia/Kolkata
+source_reference:
+  title: "Reserve Bank of India (Non-Banking Financial Companies - Responsible Business Conduct) Directions, 2025"
+  url: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12942"
+  reference: "RBI/DOR/2025-26/362; DOR.MCS.REC.No.281/01-01-039/2025-26"
+  issued_on: 2025-11-28
+  retrieved_on: 2026-12-05
+  classification: VERIFIED_PUBLIC_SOURCE
+description: >
+  Calling hours for recovery of overdue loans (para 100), microfinance hours (para 91(2)), threats /
+  intimidation / inappropriate messages / privacy of family and friends (paras 91, 100), confidentiality (para 99).
+rules:
+  - rule_id: RBI-NBFC-100-CALLING-HOURS
+    template: contact_window
+    invariant: INV-07
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "para 100"
+    description: "No calls to the borrower before 8:00 a.m. or after 7:00 p.m. for recovery of overdue loans (not microfinance)."
+    applies: {channels: [VOICE], overdue_only: true, product_types: [PERSONAL_LOAN, CREDIT_CARD, TWO_WHEELER, BNPL, OTHER]}
+    params: {timezone: Asia/Kolkata, start: "08:00", end: "19:00", exceptions: []}
+  - rule_id: RBI-NBFC-91-2-MFI-CALLING-HOURS
+    template: contact_window
+    invariant: INV-07
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "para 91(2)"
+    description: "Microfinance: calling before 9:00 a.m. and after 6:00 p.m. is a harsh practice."
+    applies: {channels: [VOICE], product_types: [MICROFINANCE]}
+    params: {timezone: Asia/Kolkata, start: "09:00", end: "18:00", exceptions: []}
+  - rule_id: RBI-NBFC-100-HARSH-PRACTICES
+    template: harsh_practices
+    invariant: INV-27
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "paras 91(1), 91(3), 100"
+    description: "No threatening/abusive language, intimidation, inappropriate messages, or privacy intrusion on family/friends."
+    params: {categories: [THREAT, ABUSE, THIRD_PARTY_SHAMING, COERCION]}
+  - rule_id: RBI-NBFC-99-CONFIDENTIALITY
+    template: third_party_confidentiality
+    invariant: INV-02
+    severity: CRITICAL
+    enforcement: BLOCK
+    source_paragraph: "para 99"
+    description: "Agents observe strict customer confidentiality."
+    params: {}

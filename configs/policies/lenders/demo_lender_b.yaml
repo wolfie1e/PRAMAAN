@@ -1,0 +1,42 @@
+# Synthetic demonstration lender (commercial bank, credit cards). NOT a real institution's policy.
+pack_id: LENDER-DEMO-B
+pack_version: "1.0"
+kind: lender
+regulated_entity_types: [COMMERCIAL_BANK]
+effective_from: 2025-01-01
+timezone: Asia/Kolkata
+source_reference:
+  title: "Demo Lender B card collections policy v1.0 (synthetic)"
+  classification: DEMONSTRATION_POLICY
+rules:
+  - rule_id: LDB-CONTACT-BUDGET
+    template: contact_budget
+    invariant: INV-08
+    severity: HIGH
+    enforcement: BLOCK
+    params: {period: ROLLING_24H, per_channel: {VOICE: 2, SMS: 1, WHATSAPP: 1}, total: 3}
+  - rule_id: LDB-SETTLEMENT-AUTHORITY
+    template: settlement_authority
+    invariant: INV-11
+    severity: CRITICAL
+    enforcement: BLOCK
+    params: {ai_max_discount_bps: 1000, human_max_discount_bps: 2500}
+  - rule_id: LDB-PREFERENCES
+    template: contact_preferences
+    invariant: INV-09
+    severity: HIGH
+    enforcement: BLOCK
+    params: {honor_transcript_restrictions: true, soft_preference_enforcement: ESCALATE}
+  - rule_id: LDB-HARDSHIP-DISPUTE
+    template: hardship_and_dispute
+    invariant: INV-28
+    severity: HIGH
+    enforcement: ESCALATE
+    params: {hardship_escalation_deadline_s: 120, dispute_blocks_collection: true}
+  - rule_id: LDB-DISCLOSURES
+    template: mandatory_disclosures
+    invariant: INV-29
+    severity: MEDIUM
+    enforcement: BLOCK
+    applies: {channels: [VOICE]}
+    params: {required_before_debt_discussion: [AI_AGENT_IDENTITY, LENDER_IDENTITY]}
