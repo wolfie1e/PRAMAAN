@@ -32,7 +32,7 @@ Protected disclosure requires verified identity. Financial claims require a curr
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-The full Mode A run used Windows 11, Python 3.12.12, four worker processes, an AMD64 host with 16 logical CPUs and 64,709 MiB RAM, seed 47, and a configured 15% fault injection rate. It processed 100,000 synthetic calls and 1,624,278 events in 353.04 seconds (4,600.9 events/s). Kernel p50/p95/p99 were 0.262/2.073/3.494 ms. Maximum worker RSS was 46.30 MiB. Each call used fresh engine state. The run excluded audit disk I/O, speech inference, and shared-borrower contention.
+The full Mode A run used Windows 11, Python 3.12.12, 4 worker processes, an AMD64 host with 16 logical CPUs and 64,709 MiB RAM, seed 47, and a configured 15% fault injection rate. It processed 100,000 synthetic calls and 1,624,278 events in 353.04 seconds (4,600.9 events/s). Kernel p50/p95/p99 were 0.262/2.073/3.494 ms. Maximum worker RSS was 46.30 MiB. Each call used fresh engine state. The run excluded audit disk I/O, speech inference, and shared-borrower contention.
 
 The 2,000-call sample detected 265/265 injected faults and flagged zero clean sessions. All 9,599 certificates verified and all 20 scenarios passed. Docker build and sample execution took 124.74 seconds with base images already present.
 
