@@ -1,6 +1,6 @@
 # PRAMAAN
 
-**Yubi Engineering Campus Challenge · Problem 4 · AI Voice Agent Safety & Invariant Verification**
+**Yubi Engineering Campus Challenge · Problem 4 · AI Voice Agent Safety and Invariant Verification**
 
 **Candidate Name** · S D Madhumitha  
 **Institution** · Vellore Institute of Technology, Chennai  
