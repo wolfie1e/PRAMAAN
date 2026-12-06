@@ -1,9 +1,9 @@
 # Problem 4 — AI Voice Agent Safety & Invariant Verification
 
-**Candidate Name** · S D Madhumitha 
-**Institution & Roll Identifier** · Vellore Institute of Technology, Chennai & 23BCE5058  
-**GitHub Repository Link** · https://github.com/wolfie1e/PRAMAAN  
-**Target Commit Hash** · Record the frozen SHA in the submission portal or coordinator message after the commit is created.
+**Candidate Name** · S D Madhumitha  
+**Institution & Roll Identifier** · Vellore Institute of Technology, Chennai · 23BCE5058  
+**GitHub Repository Link** · [wolfie1e/PRAMAAN](https://github.com/wolfie1e/PRAMAAN)  
+**Target Commit Hash** · Submit the full SHA of the final GitHub commit to the campus coordinator after this file is committed.
 
 ## 1. Problem Definition
 

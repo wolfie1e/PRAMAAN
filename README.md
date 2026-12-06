@@ -1,9 +1,11 @@
 # PRAMAAN
-By:
-Name: S D Madhumitha
-Registration Number: 23BCE5058
 
-**Problem 4 · AI Voice Agent Safety & Invariant Verification**
+**Yubi Engineering Campus Challenge · Problem 4 · AI Voice Agent Safety & Invariant Verification**
+
+**Candidate Name** · S D Madhumitha  
+**Institution** · Vellore Institute of Technology, Chennai  
+**Registration Number** · 23BCE5058  
+**GitHub Repository** · [wolfie1e/PRAMAAN](https://github.com/wolfie1e/PRAMAAN)
 
 PRAMAAN audits autonomous financial voice agents using rules that can be independently checked. Mode A reconstructs what happened from event exports and records what an enforcement gateway would have decided. Mode B simulates a gateway before protected speech, tool actions and outbound contact.
 
