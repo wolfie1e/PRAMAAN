@@ -3,41 +3,43 @@
 **Candidate Name** · S D Madhumitha  
 **Institution & Roll Identifier** · Vellore Institute of Technology, Chennai · 23BCE5058  
 **GitHub Repository Link** · [wolfie1e/PRAMAAN](https://github.com/wolfie1e/PRAMAAN)  
-**Target Commit Hash** · https://github.com/wolfie1e/PRAMAAN/commit/d31e25d625d960cbfda36de39ddc54c753572ac4
+**Target Commit Hash** · [`d31e25d625d960cbfda36de39ddc54c753572ac4`](https://github.com/wolfie1e/PRAMAAN/commit/d31e25d625d960cbfda36de39ddc54c753572ac4)
 
 ## 1. Problem Definition
 
-Financial voice agents handle sensitive disclosures, repayments, outbound contact and commitments. A safety system must reconstruct what the agent knew at each action and independently verify identity, consent, financial truth and policy at the 100,000-call/day challenge scale.
+Continuously audit financial voice agents at a target scale of 100,000 calls per day. For each action, determine whether the agent had the identity, consent, and account evidence required by the policy in force at that moment. Flag unsafe disclosures, inaccurate financial claims, and unauthorized actions with enough evidence for a reviewer to reproduce the decision.
 
-## 2. Solution Approach with Usecase
+## 2. Solution Approach with Use Case
 
-1. Ingest a versioned event export. Quarantine malformed or conflicting events and reconstruct causal context.
-2. Resolve policy by lender and effective date. Evaluate each action against scoped session, borrower and account state.
-3. Audit observed activity in Mode A. In simulated Mode B, require approval before protected speech or tool actions.
-4. Give operators an anchored trail of obligations, reasons and evidence. Replay the same events when investigating a policy or agent release.
+1. An operator loads a call-event export or runs the supplied synthetic sample.
+2. PRAMAAN validates and orders events, reconstructs the call, and selects the applicable lender and regulatory rules.
+3. Mode A flags recorded actions and shows what the policy would have decided. The simulated Mode B gateway checks proposed speech and tool actions before approval.
+4. The operator opens a finding, checks the rule and source timeline, then replays a scenario to confirm the behavior.
 
-A verified borrower can receive a ledger-grounded balance. A later payment supersedes the snapshot and forces fresh evidence before the next restricted action.
+For example, a verified borrower can hear a balance supported by the ledger. A subsequent payment invalidates the old snapshot, so the gateway defers the next balance claim until fresh evidence arrives. The delay prevents an inaccurate disclosure.
 
 ## 3. User Interface Design
 
-The offline evidence dashboard shows scenario outcomes, invariant counts, release-gate results and searchable decision details. The CLI and JSONL artifacts support automated evaluation.
+The local website offers an audit summary, a searchable decision explorer, a scenario runner, and views for verification, policies, and benchmarks. An operator can expand an obligation to see its facts and cited events, compare expected and observed outcomes, or recheck the saved audit chain. The CLI and JSONL outputs support automated evaluation.
 
 ## 4. System Architecture & Technical Approach
 
-Python and Pydantic normalize typed JSONL. Heap sequencing preserves causal order, with scope keys separating borrowers and lenders. Policies combine typed rule obligations and versioned lender and regulator packs. Money uses integer paise and ceiling-rounded settlement floors. SQLite WAL immediate transactions serialize durable contact, authorization and idempotency decisions. An independent checker verifies canonical digests and re-derives arbitration.
+Pydantic validates typed JSONL events and quarantines malformed or conflicting input. A heap merges ordered session streams while preserving sequence within each call. Dictionaries keyed by tenant, lender, borrower, account, or session provide direct access to scoped state. Money uses integer paise and ceiling-rounded minimum settlement amounts. Each rule yields an obligation. Arbitration applies Block, Defer, Escalate, then Allow in order of precedence. SQLite WAL transactions serialize contact reservations and single-use authorization. A separate certificate checker rederives the verdict from recorded obligations and checks its digest.
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Controls cover verified disclosure, freshness, consent revocation, one-use authorization, bounded contact and approval of the exact delivered generation. Tests exercise concurrent reservations, duplicate execution, conflicting evidence, interruption and provider degradation. A six-step SMT abstraction finds no reference violation and generates 11 weakened-rule counterexamples, all blocked by gateway replay.
+Protected disclosure requires verified identity. Financial claims require a current, account-scoped ledger snapshot. Consent revocation invalidates dependent authorizations. Restricted tool execution consumes a matching authorization once, and concurrent contact attempts cannot exceed the budget. Tests cover out-of-order events, duplicate execution, interrupted speech, provider timeouts, and concurrent reservations. A bounded six-step Z3 model found no reference violation within its scope. Gateway replay blocked all 11 counterexamples generated from weakened authorization rules.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-The 2,000-call sample produced 32,541 events and 9,599 valid certificates. All 20 scenarios passed. With pinned base images present, a clean Docker build and run took 124.74 seconds. Four Python 3.12.12 workers on a 16-logical-CPU Windows host processed 100,000 seeded synthetic calls and 1,624,278 events in 353.04 seconds, at 4,600.9 events/s. Kernel p99 was 3.494 ms and the highest worker RSS was 46.30 MiB. The throughput run measured generation, schema, sequencing and auditing in memory.
+The full Mode A run used Windows 11, Python 3.12.12, four worker processes, an AMD64 host with 16 logical CPUs and 64,709 MiB RAM, seed 47, and a configured 15% fault injection rate. It processed 100,000 synthetic calls and 1,624,278 events in 353.04 seconds (4,600.9 events/s). Kernel p50/p95/p99 were 0.262/2.073/3.494 ms. Maximum worker RSS was 46.30 MiB. Each call used fresh engine state. The run excluded audit disk I/O, speech inference, and shared-borrower contention.
+
+The 2,000-call sample detected 265/265 injected faults and flagged zero clean sessions. All 9,599 certificates verified and all 20 scenarios passed. Docker build and sample execution took 124.74 seconds with base images already present.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-SQLite contention and audit I/O limit a shared writer. Independent borrower workloads partition well. At tenfold scale, key-partitioned streams with bounded queues and durable offsets would isolate workers. External actions require downstream idempotency and reconciliation. The 833,333- and 1,000,000-call/day cases used sampled windows. The multilingual and ASR results come from synthetic text and simulated agents.
+Batch sequencing spends memory to recover deterministic order. SQLite gives atomic local decisions, with one writer limiting concurrent reservations and authorization updates. At 10× scale, partition by tenant, lender, and borrower to keep related events together. Use bounded queues, durable offsets and state checkpoints, a separate audit writer, and downstream idempotency keys for external actions. The 833,333- and 1,000,000-call/day workloads were sampled. Sustained ingestion and shared-borrower contention remain unmeasured at those volumes.
 
 ## 8. AI Assistance Audit Log
 
-Claude Opus 5.5 and OpenAI Codex assisted. Claude's initial budget query ignored reservations with timestamps later than the caller's timestamp, allowing 10 reservations against a limit of 3 in a 40-thread run. The transaction now counts all live reservations in the period, and the regression test requires exactly 3 successes. See the [AI assistance log](docs/AI_ASSISTANCE_LOG.md) for other incidents.
+Claude Opus 5.5 and OpenAI Codex assisted with implementation and verification. Claude's initial contact-budget query excluded reservations with timestamps later than the current worker's timestamp. A 40-thread test accepted 10 reservations against a limit of 3. Counting all active reservations within the policy period inside the same SQLite write transaction fixed the undercount. The regression test requires exactly 3 successes. [AI assistance log](docs/AI_ASSISTANCE_LOG.md)
