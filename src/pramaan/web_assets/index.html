@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PRAMAAN safety assurance workspace for simulated financial voice agents">
+  <meta name="theme-color" content="#11192e">
+  <title>PRAMAAN | Assurance workspace</title>
+  <link rel="icon" href="/workspace-assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="/workspace-assets/site.css">
+  <script type="module" src="/workspace-assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="#overview" class="brand" aria-label="PRAMAAN overview">
+        <span class="brand-mark" aria-hidden="true"><b></b><b></b><b></b></span>
+        <span class="brand-copy"><strong>PRAMAAN</strong><small>Safety assurance</small></span>
+      </a>
+      <nav aria-label="Workspace">
+        <p>Workspace</p>
+        <a href="#overview" data-route="overview"><span class="nav-glyph" aria-hidden="true">◫</span>Overview</a>
+        <a href="#evidence" data-route="evidence"><span class="nav-glyph" aria-hidden="true">▤</span>Decision explorer</a>
+        <a href="#scenarios" data-route="scenarios"><span class="nav-glyph" aria-hidden="true">▷</span>Scenario runner</a>
+        <p>Reference</p>
+        <a href="#verification" data-route="verification"><span class="nav-glyph" aria-hidden="true">⊙</span>Verification</a>
+        <a href="#policies" data-route="policies"><span class="nav-glyph" aria-hidden="true">◈</span>Policies</a>
+        <a href="#benchmarks" data-route="benchmarks"><span class="nav-glyph" aria-hidden="true">⫶</span>Benchmarks</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="local-icon" aria-hidden="true">◉</span>
+        <span><strong>Local simulator</strong><small>Synthetic financial data</small></span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="crumb"><button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb-root">Workspace</span><span class="crumb-sep">/</span><strong id="crumb">Overview</strong></div>
+        <span class="workspace-status"><i aria-hidden="true"></i><span id="service-status">Connecting</span></span>
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="notice" class="notice" aria-live="polite" hidden></div>
+        <div id="page"><div class="page-loading" role="status">Loading the assurance workspace…</div></div>
+        <footer>PRAMAAN is an independent Yubi Engineering Campus Challenge project.</footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="inspector" aria-labelledby="inspector-title">
+    <div class="dialog-head">
+      <div><p class="label" id="inspector-label"></p><h2 id="inspector-title"></h2></div>
+      <button type="button" class="icon-button" id="inspector-close" aria-label="Close details" autofocus>×</button>
+    </div>
+    <div id="inspector-body" class="dialog-body"></div>
+  </dialog>
+</body>
+</html>
