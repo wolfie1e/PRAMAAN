@@ -1,0 +1,13 @@
+# Yubi ecosystem research
+
+Public sources retrieved on 5 December 2026. Product descriptions and workload figures below are attributed to their publishers.
+
+| Public evidence | Relevance to PRAMAAN |
+| --- | --- |
+| **Verified.** Yubi describes a lending platform spanning co-lending, supply-chain finance and digital debt collections. Its timeline describes consolidating Corpository and FinFort as the Accumn credit-risk platform. [Lending OS](https://us.go-yubi.com/) · [Yubi history](https://us.go-yubi.com/about/) | Model explicit lender and account scopes. Keep credit assessment outside the recovery verifier. |
+| **Verified.** Yubi's Spocto X listing describes collections lifecycle automation and risk mitigation. Yubi describes YuCollect as a debt collections marketplace. [Spocto X](https://www.linkedin.com/products/go-yubi-spoctox/) · [Yubi history](https://us.go-yubi.com/about/) | Use stable synthetic borrower IDs across calls and messages. |
+| **Verified.** YuVerse describes in-house ASR, domain-trained language models, multilingual coverage and a shared speech stack for YuVoice and YuCI. [Voice stack](https://www.yuverse.ai/technology/voice-stack) | Preserve language, speaker, revision and confidence in evaluation events. |
+| **Verified.** The collections page describes voice AI for reminders and collections. The integration guide describes staged core-system integration. [Collections](https://www.yuverse.ai/industry/collections) · [Core banking integration](https://www.yuverse.ai/resources/posts/how-to-integrate-voice-ai-core-banking-systems-india) | Model consent, versioned balances, commitments and handoff as separate events. |
+| **Verified company claim and arithmetic inference.** YuVerse publishes financial case studies and advertises 25 million calls/month in industry materials. Over 30 days this is about 833,333 calls/day. [Case studies](https://www.yuverse.ai/case-studies) · [Workload figure](https://www.yuverse.ai/resources/industry/legaltech) | Use the derived volume as a planning point alongside the 100,000-call challenge and a 1,000,000-call stress model. |
+| **Reasonable inference.** Product roles suggest event integration points at the telephony, servicing and campaign layers. [Product capability matrix](PRODUCT_CAPABILITY_MATRIX.md) | Keep replay and approval independent of a particular voice vendor. |
+| **Proposed design.** Normalize authorized exports and simulator output to the same protocol. [Integration architecture](YUBI_INTEGRATION_ARCHITECTURE.md) | Add deterministic pre-action controls to existing conversation intelligence and workflow tools. |
