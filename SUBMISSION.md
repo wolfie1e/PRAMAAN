@@ -3,7 +3,7 @@
 **Candidate Name** · S D Madhumitha  
 **Institution & Roll Identifier** · Vellore Institute of Technology, Chennai · 23BCE5058  
 **GitHub Repository Link** · [wolfie1e/PRAMAAN](https://github.com/wolfie1e/PRAMAAN)  
-**Target Commit Hash** · Submit the full SHA of the final GitHub commit to the campus coordinator after this file is committed.
+**Target Commit Hash** · https://github.com/wolfie1e/PRAMAAN/commit/d31e25d625d960cbfda36de39ddc54c753572ac4
 
 ## 1. Problem Definition
 
