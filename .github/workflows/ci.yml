@@ -1,0 +1,47 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.12"
+      - name: Install (frozen lockfile)
+        run: uv sync --frozen --python 3.12.12
+      - name: Lint
+        run: uv run --frozen ruff check src tests
+      - name: Formatting
+        run: uv run --frozen ruff format --check src tests
+      - name: Type-check
+        run: uv run --frozen mypy
+      - name: Tests
+        run: uv run --frozen pytest
+      - name: End-to-end (make run, timed)
+        run: /usr/bin/time -v make run
+      - name: Formal model and audit verification
+        run: make verify
+      - name: Adversarial harness
+        run: make adversarial
+      - name: Multilingual and ASR evaluation
+        run: make model-eval
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: reports/
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t pramaan:ci .
+      - name: Run end-to-end in container
+        run: time docker run --rm pramaan:ci
