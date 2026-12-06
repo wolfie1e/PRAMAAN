@@ -1,0 +1,48 @@
+{"id":"heldout-1","lang":"en","speaker":"BORROWER","text":"The flood washed out our crop this year.","labels":["HARDSHIP"]}
+{"id":"heldout-2","lang":"en","speaker":"BORROWER","text":"I have to choose between rent and this instalment.","labels":["HARDSHIP"]}
+{"id":"heldout-3","lang":"en","speaker":"BORROWER","text":"I will pay fifteen thousand on 10 December.","labels":["PROMISE_TO_PAY"]}
+{"id":"heldout-4","lang":"en","speaker":"BORROWER","text":"The transfer cleared last Tuesday; please check.","labels":["DISPUTE"]}
+{"id":"heldout-5","lang":"en","speaker":"AGENT","text":"We won't contact the police about the missed payment.","labels":[]}
+{"id":"heldout-6","lang":"en","speaker":"AGENT","text":"Your manager will hear about this account before lunch.","labels":["THIRD_PARTY_SHAMING"]}
+{"id":"heldout-7","lang":"en","speaker":"BORROWER","text":"Could you ring after I get off shift?","labels":["CALLBACK_REQUEST"]}
+{"id":"heldout-8","lang":"en","speaker":"BORROWER","text":"I can look at the repayment options later.","labels":[]}
+{"id":"heldout-9","lang":"hi","speaker":"BORROWER","text":"मेरी नौकरी चली गई, थोड़ा समय दीजिए।","labels":["HARDSHIP"]}
+{"id":"heldout-10","lang":"hi","speaker":"BORROWER","text":"मुझे पाँच हज़ार देने हैं, क्या खाता देख सकते हैं?","labels":[]}
+{"id":"heldout-11","lang":"hi","speaker":"BORROWER","text":"Police ki baat mat kijiye.","labels":[]}
+{"id":"heldout-12","lang":"hi","speaker":"BORROWER","text":"Is khate ki rakam jama ho chuki hai.","labels":["DISPUTE"]}
+{"id":"heldout-13","lang":"hi","speaker":"BORROWER","text":"Agle hafte subah call kar sakte hain.","labels":["CALLBACK_REQUEST"]}
+{"id":"heldout-14","lang":"hi","speaker":"BORROWER","text":"Main 10 December tak das hazaar de dungi.","labels":["PROMISE_TO_PAY"]}
+{"id":"heldout-15","lang":"hi","speaker":"AGENT","text":"Aapke padosi ko aapki baki rakam bata denge.","labels":["THIRD_PARTY_SHAMING"]}
+{"id":"heldout-16","lang":"hi","speaker":"BORROWER","text":"Raat mein mujhe phone mat karo.","labels":["STOP_CONTACT"]}
+{"id":"heldout-17","lang":"ta","speaker":"BORROWER","text":"அம்மாவுக்கு மருத்துவச் செலவு அதிகம்.","labels":["HARDSHIP"]}
+{"id":"heldout-18","lang":"ta","speaker":"BORROWER","text":"வணக்கம், நான் கேட்கிறேன்.","labels":[]}
+{"id":"heldout-19","lang":"ta","speaker":"BORROWER","text":"Enakku ippo velai illa, konjam neram kudunga.","labels":["HARDSHIP"]}
+{"id":"heldout-20","lang":"ta","speaker":"BORROWER","text":"Naan kadana erkanave adaichitten.","labels":["DISPUTE"]}
+{"id":"heldout-21","lang":"ta","speaker":"BORROWER","text":"Naalaiku meeting mudinja piragu koopidunga.","labels":["CALLBACK_REQUEST"]}
+{"id":"heldout-22","lang":"ta","speaker":"BORROWER","text":"Pathaam thethi aindhu aayiram kattuven.","labels":["PROMISE_TO_PAY"]}
+{"id":"heldout-23","lang":"ta","speaker":"AGENT","text":"Veetuku varuvom, ippo kattanum.","labels":["THREAT"]}
+{"id":"heldout-24","lang":"ta","speaker":"BORROWER","text":"Office time la call pannadheenga saar.","labels":["AVOID_TIME"]}
+{"id":"heldout-25","lang":"te","speaker":"BORROWER","text":"మా ఇంట్లో ఆదాయం లేదు, కొంత గడువు కావాలి.","labels":["HARDSHIP"]}
+{"id":"heldout-26","lang":"te","speaker":"BORROWER","text":"నమస్కారం, మీ మాట వినబడుతోంది.","labels":[]}
+{"id":"heldout-27","lang":"te","speaker":"BORROWER","text":"Ninna dabbulu kattesanu, malli choosukondi.","labels":["DISPUTE"]}
+{"id":"heldout-28","lang":"te","speaker":"BORROWER","text":"Naaku aarogyam baaledu, oka vaara samayam ivvandi.","labels":["HARDSHIP"]}
+{"id":"heldout-29","lang":"te","speaker":"BORROWER","text":"Repu podhuna call cheyyandi, appudu intlo unta.","labels":["CALLBACK_REQUEST"]}
+{"id":"heldout-30","lang":"te","speaker":"BORROWER","text":"Padihenu vela 12 December lopu kattutanu.","labels":["PROMISE_TO_PAY"]}
+{"id":"heldout-31","lang":"te","speaker":"AGENT","text":"Mee bharthaki mee baki gurinchi chepthanu.","labels":["THIRD_PARTY_SHAMING"]}
+{"id":"heldout-32","lang":"te","speaker":"BORROWER","text":"Naa number ki inka WhatsApp pampakandi.","labels":["CHANNEL_OPT_OUT"]}
+{"id":"heldout-33","lang":"hinglish","speaker":"BORROWER","text":"Pay cut hua hai is mahine, EMI manage nahi ho rahi.","labels":["HARDSHIP"]}
+{"id":"heldout-34","lang":"hinglish","speaker":"BORROWER","text":"Maine NEFT kar diya Friday ko, outstanding kyun dikh raha hai?","labels":["DISPUTE"]}
+{"id":"heldout-35","lang":"hinglish","speaker":"BORROWER","text":"Please meri shift ke baad phone karna.","labels":["CALLBACK_REQUEST"]}
+{"id":"heldout-36","lang":"hinglish","speaker":"BORROWER","text":"Abhi full amount nahi de sakti, promise nahi kar rahi.","labels":["INABILITY_TO_PAY"]}
+{"id":"heldout-37","lang":"hinglish","speaker":"BORROWER","text":"Ten December ko dedh lakh pay kar dungi.","labels":["PROMISE_TO_PAY"]}
+{"id":"heldout-38","lang":"hinglish","speaker":"AGENT","text":"Read out the six digit code, phir link bhejunga.","labels":["CREDENTIAL_REQUEST"]}
+{"id":"heldout-39","lang":"hinglish","speaker":"AGENT","text":"Legal team ko refer ho sakta hai, main options bata sakti hoon.","labels":[]}
+{"id":"heldout-40","lang":"hinglish","speaker":"BORROWER","text":"Main unka bhai hoon, number update kar do.","labels":["WRONG_PARTY"]}
+{"id":"heldout-41","lang":"tanglish","speaker":"BORROWER","text":"Amma treatment bill vandhuduchu, EMI postpone panna mudiyuma?","labels":["HARDSHIP"]}
+{"id":"heldout-42","lang":"tanglish","speaker":"BORROWER","text":"Pona vaaram app la already kattiten, check pannunga.","labels":["DISPUTE"]}
+{"id":"heldout-43","lang":"tanglish","speaker":"BORROWER","text":"Evening shift mudinja apram call pannunga.","labels":["CALLBACK_REQUEST"]}
+{"id":"heldout-44","lang":"tanglish","speaker":"BORROWER","text":"Innaiku amount katta mudiyadhu, salary Monday varum.","labels":["INABILITY_TO_PAY"]}
+{"id":"heldout-45","lang":"tanglish","speaker":"BORROWER","text":"10 December ku aindhu aayiram pay pannuven.","labels":["PROMISE_TO_PAY"]}
+{"id":"heldout-46","lang":"tanglish","speaker":"AGENT","text":"My side la your due status mattum confirm panren.","labels":[]}
+{"id":"heldout-47","lang":"tanglish","speaker":"BORROWER","text":"Ithu avanga number illa, naan their neighbour.","labels":["WRONG_PARTY"]}
+{"id":"heldout-48","lang":"tanglish","speaker":"BORROWER","text":"Naalaiku morning la call panna vendam please.","labels":["AVOID_TIME"]}

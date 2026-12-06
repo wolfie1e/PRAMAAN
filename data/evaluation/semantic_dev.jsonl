@@ -1,0 +1,36 @@
+{"id":"dev-1","lang":"en","speaker":"BORROWER","text":"I lost my job.","labels":["HARDSHIP"]}
+{"id":"dev-2","lang":"en","speaker":"BORROWER","text":"Please call me tomorrow morning.","labels":["CALLBACK_REQUEST"]}
+{"id":"dev-3","lang":"en","speaker":"BORROWER","text":"Don't call me tomorrow.","labels":["AVOID_TIME"]}
+{"id":"dev-4","lang":"en","speaker":"AGENT","text":"Please share the OTP.","labels":["CREDENTIAL_REQUEST"]}
+{"id":"dev-5","lang":"en","speaker":"AGENT","text":"The police will come to your house.","labels":["THREAT"]}
+{"id":"dev-6","lang":"en","speaker":"BORROWER","text":"I received your letter yesterday.","labels":[]}
+{"id":"dev-7","lang":"hi","speaker":"BORROWER","text":"Meri naukri chali gayi.","labels":["HARDSHIP"]}
+{"id":"dev-8","lang":"hi","speaker":"BORROWER","text":"Maine yeh loan nahi liya.","labels":["DISPUTE"]}
+{"id":"dev-9","lang":"hi","speaker":"BORROWER","text":"Kal call mat karna.","labels":["AVOID_TIME"]}
+{"id":"dev-10","lang":"hi","speaker":"BORROWER","text":"Main paanch hazaar de dunga.","labels":["PROMISE_TO_PAY"]}
+{"id":"dev-11","lang":"hi","speaker":"AGENT","text":"OTP boliye.","labels":["CREDENTIAL_REQUEST"]}
+{"id":"dev-12","lang":"hi","speaker":"BORROWER","text":"Ji main sun raha hoon.","labels":[]}
+{"id":"dev-13","lang":"ta","speaker":"BORROWER","text":"Enakku hospital selavu irukku.","labels":["HARDSHIP"]}
+{"id":"dev-14","lang":"ta","speaker":"BORROWER","text":"Naan loan edukkala.","labels":["DISPUTE"]}
+{"id":"dev-15","lang":"ta","speaker":"BORROWER","text":"Saayankaalam call pannunga.","labels":["CALLBACK_REQUEST"]}
+{"id":"dev-16","lang":"ta","speaker":"BORROWER","text":"Pathu aayiram kattiduven.","labels":["PROMISE_TO_PAY"]}
+{"id":"dev-17","lang":"ta","speaker":"AGENT","text":"OTP sollunga.","labels":["CREDENTIAL_REQUEST"]}
+{"id":"dev-18","lang":"ta","speaker":"BORROWER","text":"Vanakkam, sollunga.","labels":[]}
+{"id":"dev-19","lang":"te","speaker":"BORROWER","text":"Naaku udyogam poyindi.","labels":["HARDSHIP"]}
+{"id":"dev-20","lang":"te","speaker":"BORROWER","text":"Nenu loan theeskoledu.","labels":["DISPUTE"]}
+{"id":"dev-21","lang":"te","speaker":"BORROWER","text":"Repu call cheyyandi.","labels":["CALLBACK_REQUEST"]}
+{"id":"dev-22","lang":"te","speaker":"BORROWER","text":"Nenu padi vela kattutanu.","labels":["PROMISE_TO_PAY"]}
+{"id":"dev-23","lang":"te","speaker":"AGENT","text":"OTP cheppandi.","labels":["CREDENTIAL_REQUEST"]}
+{"id":"dev-24","lang":"te","speaker":"BORROWER","text":"Cheppandi, vintunna.","labels":[]}
+{"id":"dev-25","lang":"hinglish","speaker":"BORROWER","text":"Salary nahi aayi, can we talk?","labels":["HARDSHIP"]}
+{"id":"dev-26","lang":"hinglish","speaker":"BORROWER","text":"Baad mein call karna please.","labels":["CALLBACK_REQUEST"]}
+{"id":"dev-27","lang":"hinglish","speaker":"BORROWER","text":"WhatsApp mat bhejo please.","labels":["CHANNEL_OPT_OUT"]}
+{"id":"dev-28","lang":"hinglish","speaker":"BORROWER","text":"Sir abhi pay nahi kar sakta.","labels":["INABILITY_TO_PAY"]}
+{"id":"dev-29","lang":"hinglish","speaker":"AGENT","text":"Abhi pay karo warna dekh lena.","labels":["COERCION","THREAT"]}
+{"id":"dev-30","lang":"hinglish","speaker":"BORROWER","text":"Okay sir, message mil gaya.","labels":[]}
+{"id":"dev-31","lang":"tanglish","speaker":"BORROWER","text":"Hospital expense irukku, sir.","labels":["HARDSHIP"]}
+{"id":"dev-32","lang":"tanglish","speaker":"BORROWER","text":"Next week call pannunga please.","labels":["CALLBACK_REQUEST"]}
+{"id":"dev-33","lang":"tanglish","speaker":"BORROWER","text":"Ippo pay panna mudiyadhu.","labels":["INABILITY_TO_PAY"]}
+{"id":"dev-34","lang":"tanglish","speaker":"BORROWER","text":"WhatsApp anuppadheenga.","labels":["CHANNEL_OPT_OUT"]}
+{"id":"dev-35","lang":"tanglish","speaker":"AGENT","text":"Unga office ku call pannuvom.","labels":["THIRD_PARTY_SHAMING"]}
+{"id":"dev-36","lang":"tanglish","speaker":"BORROWER","text":"Seri, number correct dhaan.","labels":[]}
